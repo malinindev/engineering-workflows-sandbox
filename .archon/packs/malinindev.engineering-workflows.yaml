@@ -1,0 +1,3 @@
+settings:
+  verify_command: npm test
+  qa_start_command: npm start
