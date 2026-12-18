@@ -2,16 +2,19 @@
 
 A small web app that splits a restaurant bill between friends. Plain Node 22, no dependencies.
 
-- `src/calc.js`: the calculation, shared by the browser and the tests.
-- `public/`: the page (`index.html`, `app.js`, `style.css`).
-- `server.js`: serves the app on `$PORT` (default 3000).
+Two apps, npm workspaces:
+
+- `apps/calc`: the bill splitter. `src/calc.js` is the calculation, `public/` the page,
+  `server.js` serves it on `$PORT` (default 3000).
+- `apps/admin`: restaurant settings. Its page title comes from `apps/admin/.env.local`
+  (`TITLE=...`, gitignored); `server.js` serves it on `$PORT` (default 3001).
 
 ## Commands
 
-- `npm test`: unit tests (`node --test`). Run them after every change.
-- `npm start`: the app on http://localhost:3000.
+- `npm test`: unit tests of both apps. Run them after every change.
+- `npm start -w calc` / `npm start -w admin`: one app.
 
 ## Rules
 
 - Money is shown with two decimals.
-- Every change to `src/calc.js` comes with a test in `test/`.
+- Every change to `apps/calc/src/calc.js` comes with a test in `apps/calc/test/`.

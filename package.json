@@ -1,12 +1,11 @@
 {
-  "name": "split-the-bill",
+  "name": "split-the-bill-workspace",
   "version": "1.0.0",
   "private": true,
-  "description": "Sandbox for engineering-workflows setup tests: split a restaurant bill between friends.",
-  "type": "module",
+  "description": "Sandbox for engineering-workflows setup tests: two apps in one repository.",
+  "workspaces": ["apps/*"],
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
+    "test": "npm test --workspaces --if-present"
   },
   "engines": { "node": ">=22" }
 }
