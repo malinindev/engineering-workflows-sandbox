@@ -9,3 +9,7 @@ test('adds the tip and splits evenly', () => {
 test('rejects zero people', () => {
   assert.throws(() => splitBill({ total: 100, tipPercent: 10, people: 0 }), RangeError);
 });
+
+test('one person pays the whole bill with the tip', () => {
+  assert.deepEqual(splitBill({ total: 100, tipPercent: 15, people: 1 }), { tip: 15, grandTotal: 115, perPerson: 115 });
+});
